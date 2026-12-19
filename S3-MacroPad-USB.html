@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MacroPad · USB 配置</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#22302d;background:#f4f6f2;font-synthesis:none;--green:#245c48;--line:#dce3da;--muted:#6a786f}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:white;padding:10px 15px;color:inherit}button:hover{background:#edf3eb}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:white;border-color:var(--green)}button.danger{color:#a44331}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8ebba3;outline-offset:2px}main{max-width:1120px;margin:auto;padding:38px 28px 150px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:750;letter-spacing:.08em;font-size:15px}.brand i{display:inline-grid;place-items:center;background:var(--green);color:white;width:30px;height:30px;border-radius:9px;font-style:normal;margin-right:10px}.pill{background:#e6ece2;color:#51634f;padding:8px 12px;border-radius:30px;font-size:12px}.intro{margin:42px 0 28px;display:flex;align-items:end;justify-content:space-between;gap:20px}h1{font-size:34px;letter-spacing:-1px;margin:0 0 12px}p{line-height:1.7;margin:8px 0;color:var(--muted)}.eyebrow{font-size:11px;color:var(--green);font-weight:700;letter-spacing:.14em;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.card-head{padding:23px 22px 18px;display:flex;align-items:center;justify-content:space-between}.card h2{margin:0;font-size:18px}.keycap{display:grid;place-items:center;border:1px solid #cdd8ca;border-bottom:4px solid #cdd8ca;border-radius:10px;width:43px;height:43px;background:#f7f9f4;font-size:14px;font-weight:700}.slot{border-top:1px solid #edf0ea;width:100%;border-radius:0;border-left:0;border-right:0;border-bottom:0;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;text-align:left;gap:10px}.slot small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.slot strong{font-size:14px;font-weight:600;display:block;max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.arrow{color:#8b9c8d;font-size:22px}.encoder{margin-top:18px;display:grid;grid-template-columns:190px 1fr;align-items:center}.encoder .knob{width:43px;height:43px;border-radius:50%;border:5px double #869c84;background:#f2f6ef;display:grid;place-items:center}.encoder-slots{display:grid;grid-template-columns:repeat(3,1fr)}.encoder .slot{border-top:0;border-left:1px solid #edf0ea}.lower{display:flex;align-items:start;justify-content:space-between;gap:25px;margin-top:25px}details{color:var(--muted);font-size:13px}summary{cursor:pointer;padding:8px 0}.settings{display:flex;gap:18px;margin-top:10px}label{font-size:13px;color:#536354}select,input,textarea{border:1px solid #d3ddce;border-radius:8px;background:#fff;padding:9px;max-width:100%;color:#22302d}label select{display:block;margin-top:6px}.foot{font-size:12px;margin-top:25px}.bar{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(12px);z-index:2}.bar-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;gap:15px}.bar-actions{display:flex;gap:8px;flex-wrap:wrap}.message{font-size:13px;line-height:1.6}.message.error{color:#b03e2c}.muted{color:var(--muted)}dialog{width:min(760px,calc(100% - 24px));border:1px solid var(--line);border-radius:18px;padding:0;max-height:90vh;color:#22302d;box-shadow:0 24px 90px #142b3233}dialog::backdrop{background:#12291c66;backdrop-filter:blur(3px)}.modal-head{padding:24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modal-head h2{margin:0;font-size:21px}.modal-body{padding:20px 24px;max-height:57vh;overflow:auto}.modal-foot{display:flex;justify-content:space-between;gap:12px;padding:18px 24px;border-top:1px solid var(--line)}.step{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#f8faf5}.step-top{display:flex;align-items:center;gap:8px;margin-bottom:12px}.step-top select{flex:1}.index{font-size:12px;color:#7a8978}.icon{padding:6px 10px}.fields{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.fields select{flex:1;min-width:145px}.mods{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mods label{display:flex;align-items:center;gap:4px;font-size:12px}.mods input{accent-color:var(--green)}.add{display:flex;gap:8px;flex-wrap:wrap}.empty{padding:26px 0;text-align:center;color:var(--muted)}.preview{font-size:12px;white-space:pre-wrap;word-break:break-all;margin-top:14px;color:var(--muted)}.modal-error{font-size:13px;color:#b03e2c;margin:10px 0}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:760px){main{padding:22px 16px 200px}.intro{margin-top:30px;display:block}h1{font-size:29px}.grid{grid-template-columns:1fr}.encoder{grid-template-columns:1fr}.encoder-slots{grid-template-columns:1fr}.encoder .slot{border-top:1px solid #edf0ea;border-left:0}.lower{display:block}.lower>button{margin-top:16px}.bar-inner{padding:12px 16px;flex-wrap:wrap}.message{width:100%}.bar-actions{width:100%}.bar-actions button{flex:1}.bar-actions #saveExit{flex-basis:100%}.modal-body{padding:16px}.modal-head,.modal-foot{padding:18px}.settings{flex-wrap:wrap}.slot strong{max-width:75vw}.intro p{font-size:14px}}
+</style></head><body><main>
+<header class="top"><div class="brand"><i>M</i> MACROPAD</div><span id="connection" class="pill">USB 未连接</span></header>
+<section class="intro"><div><div class="eyebrow">ESP32-S3 / USB 配置</div><h1>把常用操作，交给指尖。</h1><p>选择一个动作，设置按键、快捷键或连续宏。保存后，设备会记住你的习惯。</p></div><button id="connect" class="primary">连接键盘</button></section>
+<div id="cards" class="grid"></div>
+<section class="card encoder"><div class="card-head"><h2>旋钮</h2><span class="knob">↻</span></div><div id="encoder" class="encoder-slots"></div></section>
+<div class="lower"><details id="settings"><summary>旋钮与连接设置</summary><div class="settings"><label>输出模式<select id="mode"><option value="0">自动（USB 优先）</option><option value="1">仅 USB</option><option value="2">仅蓝牙</option></select></label><label>每格边沿<select id="edges"><option value="4">4（默认）</option><option value="2">2（两格才响应时尝试）</option></select></label><label>旋转方向<select id="direction"><option value="1">正常</option><option value="-1">反向</option></select></label></div></details></div>
+<p class="foot"><span>用 USB 数据线连接键盘，关闭 Arduino 串口监视器，再点击“连接键盘”。</span><br>三个按钮：短按 / 长按 / 双击　·　旋钮：左转 / 右转 / 单击<br>短按需等待双击识别窗口；旋钮单击无需等待。连续宏按顺序执行。</p>
+</main>
+<footer class="bar"><div class="bar-inner"><div id="message" class="message" role="status" aria-live="polite">连接后会读取设备上的配置。</div><div class="bar-actions"><button id="reload">重新读取</button><button id="save" class="primary" disabled>保存到键盘</button></div></div></footer>
+<dialog id="editor"><div class="modal-head"><h2 id="editorTitle">编辑动作</h2><button id="closeEditor" aria-label="关闭编辑">×</button></div><div class="modal-body"><p>一个步骤是单键或快捷键；添加多个步骤即可组成连续宏。</p><div id="steps"></div><div class="add"><button data-add="K">＋ 按键 / 快捷键</button><button data-add="M">＋ 媒体键</button><button data-add="W">＋ 等待</button><button id="clearSteps">不执行动作</button></div><div id="editorError" class="modal-error" role="alert"></div><details><summary>查看宏内容</summary><div id="preview" class="preview"></div></details></div><div class="modal-foot"><button id="done" class="primary">完成编辑</button></div></dialog>
+<script>
+
+'use strict';
+let config=null, draft={}, unsaved=false, working=false, active=null, editing=[];
+const $=id=>document.getElementById(id);
+const ids=['K1.S','K1.L','K1.D','K2.S','K2.L','K2.D','K3.S','K3.L','K3.D','ENC.CW','ENC.CCW','ENC.S'];
+const labels=['短按','长按','双击'];
+const media={PLAY_PAUSE:'播放 / 暂停',PLAY:'播放',PAUSE:'暂停',STOP:'停止播放',NEXT:'下一曲',PREV:'上一曲',MUTE:'静音',VOLUP:'音量增加',VOLDOWN:'音量减小',BRIGHTUP:'亮度增加',BRIGHTDOWN:'亮度减小'};
+const namedKeys={ENTER:'回车',ESC:'Esc',TAB:'Tab',SPACE:'空格',BACKSPACE:'退格',DELETE:'Delete',INSERT:'Insert',HOME:'Home',END:'End',PAGEUP:'Page Up',PAGEDOWN:'Page Down',UP:'↑',DOWN:'↓',LEFT:'←',RIGHT:'→',CAPSLOCK:'Caps Lock',PRINTSCREEN:'Print Screen',MINUS:'-',EQUAL:'=',COMMA:',',DOT:'.',SLASH:'/',BACKSLASH:'\\',SEMICOLON:';',APOSTROPHE:"'",LEFTBRACE:'[',RIGHTBRACE:']',GRAVE:'`'};
+const mods={CTRL:'Ctrl',SHIFT:'Shift',ALT:'Alt / Option',GUI:'Win / Cmd',RCTRL:'右 Ctrl',RSHIFT:'右 Shift',RALT:'右 Alt',RGUI:'右 Win / Cmd'};
+const aliases={LCTRL:'CTRL',LSHIFT:'SHIFT',LALT:'ALT',OPTION:'ALT',LGUI:'GUI',WIN:'GUI',CMD:'GUI'};
+const keys=[...Object.keys(namedKeys),...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',...'0123456789',...Array.from({length:24},(_,i)=>'F'+(i+1)),...Object.keys(mods)];
+function el(tag,props={},text){let n=document.createElement(tag);Object.assign(n,props);if(text!==undefined)n.textContent=text;return n;}
+function message(text,error=false){$('message').textContent=text;$('message').className='message'+(error?' error':'');}
+function summary(script){if(!script||script==='NONE')return '不执行动作';const parts=script.split(';');if(parts.length>1)return '连续宏 · '+parts.length+' 步';const [t,v]=parts[0].split(':');return t==='M'?(media[v]||'媒体键 '+v):t==='W'?'等待 '+v+' 毫秒':v.replaceAll('GUI','Win / Cmd');}
+function row(id,label){const b=el('button',{className:'slot',type:'button',disabled:!config||working});b.setAttribute('aria-label',label+'，'+summary(draft[id]));const box=el('span');box.append(el('small',{},label),el('strong',{},summary(draft[id])));b.append(box,el('span',{className:'arrow'},'›'));b.onclick=()=>openEditor(id);return b;}
+function render(){const cards=$('cards');cards.replaceChildren();for(const [position,k] of [2,1,3].entries()){const c=el('section',{className:'card'}),h=el('div',{className:'card-head'});h.append(el('h2',{},'按钮 '+(position+1)),el('span',{className:'keycap'},'K'+(position+1)));c.append(h);['S','L','D'].forEach((t,i)=>c.append(row('K'+k+'.'+t,labels[i])));cards.append(c);}const enc=$('encoder');enc.replaceChildren(row('ENC.CCW','左转'),row('ENC.CW','右转'),row('ENC.S','单击'));}
+function selectOptions(values,current,display){const s=el('select');values.forEach(v=>s.append(el('option',{value:v},display[v]||v)));if(!values.includes(current))s.append(el('option',{value:current},'自定义 '+current));s.value=current;return s;}
+function parse(script){if(script==='NONE')return [];return script.split(';').map(token=>{token=token.trim();const type=token[0],arg=token.slice(2).trim();if(type!=='K')return {type,value:type==='W'?String(Number(arg)):arg,mods:[]};const parts=arg.split('+').map(x=>x.trim()).map(x=>aliases[x]||x);let modifiers=parts.filter(x=>Object.hasOwn(mods,x)),key=parts.find(x=>!Object.hasOwn(mods,x));if(!key)key=modifiers.shift()||'SPACE';return {type,value:key,mods:modifiers};});}
+function serialize(steps){return steps.length?steps.map(s=>s.type+':'+(s.type==='K'?[...s.mods,s.value].join('+'):s.value)).join(';'):'NONE';}
+function validate(steps){if(steps.length>64)throw Error('最多 64 个步骤');let duration=0;for(const s of steps){if(!['K','M','W'].includes(s.type))throw Error('步骤类型无效');const value=s.value.trim().toUpperCase();if(s.type==='W'){if(!/^\d+$/.test(value)||Number(value)>60000)throw Error('等待时间须为 0–60000 毫秒');duration+=Number(value);}else{duration+=70;if(s.type==='M'&&!Object.hasOwn(media,value)&&!/^0X[0-9A-F]{1,4}$/.test(value))throw Error('请选择媒体键或填写十六进制 Usage');if(s.type==='M'&&/^0X/.test(value)&&Number(value)<1)throw Error('媒体 Usage 不能为 0');if(s.type==='K'&&!keys.includes(value)&&!(/^0X[0-9A-F]{1,2}$/.test(value)&&Number(value)>=4&&Number(value)<=231))throw Error('请选择按键或填写 0x04–0xE7');}s.value=value;}if(duration>300000)throw Error('单个宏最多 5 分钟');if(serialize(steps).length>768)throw Error('宏内容过长，最多 768 字符');}
+function renderSteps(){const list=$('steps');list.replaceChildren();$('editorError').textContent='';if(!editing.length)list.append(el('div',{className:'empty'},'此动作不执行任何操作'));editing.forEach((s,index)=>{const card=el('div',{className:'step'}),top=el('div',{className:'step-top'}),type=selectOptions(['K','M','W'],s.type,{K:'按键 / 快捷键',M:'媒体键',W:'等待'});type.setAttribute('aria-label','步骤 '+(index+1)+' 类型');type.onchange=()=>{editing[index]={type:type.value,value:type.value==='K'?'SPACE':type.value==='M'?'PLAY_PAUSE':'300',mods:[]};renderSteps();};top.append(el('span',{className:'index'},String(index+1).padStart(2,'0')),type);[['↑',-1],['↓',1],['×',0]].forEach(([text,delta])=>{const b=el('button',{className:'icon',type:'button'},text);b.setAttribute('aria-label',delta===0?'删除步骤':delta<0?'上移步骤':'下移步骤');b.disabled=delta!==0&&(index+delta<0||index+delta>=editing.length);b.onclick=()=>{if(!delta)editing.splice(index,1);else [editing[index],editing[index+delta]]=[editing[index+delta],editing[index]];renderSteps();};top.append(b);});card.append(top);const fields=el('div',{className:'fields'});if(s.type==='W'){const input=el('input',{type:'number',min:'0',max:'60000',value:s.value});input.setAttribute('aria-label','等待毫秒数');input.oninput=()=>{s.value=input.value;updatePreview();};fields.append(input,el('span',{},'毫秒'));}else{const values=s.type==='K'?keys:Object.keys(media),display=s.type==='K'?{...namedKeys,...mods}:media;const selector=selectOptions([...values,'CUSTOM'],values.includes(s.value)?s.value:'CUSTOM',{...display,CUSTOM:'自定义 HID 值…'});selector.setAttribute('aria-label','步骤 '+(index+1)+(s.type==='K'?' 按键':' 媒体键'));const custom=el('input',{value:s.value,placeholder:s.type==='K'?'例如 0x28':'例如 0xE9',hidden:selector.value!=='CUSTOM',maxLength:6});custom.setAttribute('aria-label','自定义 HID 值');selector.onchange=()=>{custom.hidden=selector.value!=='CUSTOM';s.value=selector.value==='CUSTOM'?custom.value:selector.value;updatePreview();};custom.oninput=()=>{s.value=custom.value.toUpperCase();updatePreview();};fields.append(selector,custom);}card.append(fields);if(s.type==='K'){const box=el('div',{className:'mods'});Object.entries(mods).forEach(([value,label])=>{const l=el('label'),check=el('input',{type:'checkbox',checked:s.mods.includes(value)});check.onchange=()=>{s.mods=check.checked?[...s.mods,value]:s.mods.filter(x=>x!==value);updatePreview();};l.append(check,document.createTextNode(label));box.append(l);});card.append(box);}list.append(card);});updatePreview();}
+function openEditor(id){active=id;editing=parse(draft[id]);$('editorTitle').textContent=id.startsWith('K')?'按钮 '+([2,1,3].indexOf(Number(id[1]))+1)+' · '+labels[['S','L','D'].indexOf(id.split('.')[1])]:'旋钮 · '+({'ENC.CW':'右转','ENC.CCW':'左转','ENC.S':'单击'}[id]);renderSteps();$('editor').showModal();}
+$('closeEditor').onclick=()=>$('editor').close();
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{if(editing.length>=64){$('editorError').textContent='最多 64 个步骤';return;}editing.push({type:b.dataset.add,value:b.dataset.add==='K'?'SPACE':b.dataset.add==='M'?'PLAY_PAUSE':'300',mods:[]});renderSteps();});
+$('clearSteps').onclick=()=>{editing=[];renderSteps();};
+$('done').onclick=()=>{try{validate(editing);const script=serialize(editing);if(draft[active]!==script){draft[active]=script;mark();render();}$('editor').close();}catch(e){$('editorError').textContent=e.message;}};
+
+function mark(){unsaved=true; message('有未保存的修改'); $('save').disabled=working||!config;}
+function updatePreview(){$('preview').textContent=serialize(editing);}
+const encoderChoices = {'4:1':'4 NORMAL','4:-1':'4 REVERSE','2:1':'2 NORMAL','2:-1':'2 REVERSE'};
+const modes = ['AUTO','USB','BLE'];
+let connection = null;
+
+class KeyboardSerial {
+  constructor(port) {
+    this.port = port;
+    this.reader = port.readable.getReader();
+    this.writer = port.writable.getWriter();
+    this.closed = false;
+    this.pending = null;
+    this.readTask = this.readLines();
+  }
+
+  async readLines() {
+    const decoder = new TextDecoder();
+    let buffer = '';
+    try {
+      while (!this.closed) {
+        const {value, done} = await this.reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, {stream:true});
+        let newline;
+        while ((newline = buffer.indexOf('\n')) >= 0) {
+          const line = buffer.slice(0, newline).trim();
+          buffer = buffer.slice(newline + 1);
+          const pending = this.pending;
+          if (!pending) continue;
+          if (line.startsWith('ERR ')) pending.finish(new Error(line.slice(4)));
+          else if (pending.accept(line)) pending.finish(null, line);
+        }
+        if (buffer.length > 8192) throw Error('串口返回了过长的内容');
+      }
+    } catch (error) {
+      this.pending?.finish(error);
+    } finally {
+      this.reader.releaseLock();
+      this.pending?.finish(Error('USB 串口已断开'));
+      if (!this.closed) queueMicrotask(() => disconnected(this));
+    }
+  }
+
+  command(command, accept) {
+    if (this.closed || this.pending) throw Error('串口已关闭或正忙');
+    return new Promise((resolve, reject) => {
+      const finish = (error, result) => {
+        clearTimeout(timer);
+        this.pending = null;
+        if (error) reject(error);
+        else resolve(result);
+      };
+      const timer = setTimeout(() => {
+        finish(Error('键盘未回复，请检查串口、USB 线及固件启动状态'));
+        void disconnected(this, false);
+      }, 3000);
+      this.pending = {accept, finish};
+      this.writer.write(new TextEncoder().encode(command + '\n')).catch(error => {
+        if (this.pending?.finish === finish) finish(error);
+        void disconnected(this, false);
+      });
+    });
+  }
+
+  async close() {
+    if (this.closed) return;
+    this.closed = true;
+    this.pending?.finish(Error('USB 串口已断开'));
+    await this.reader.cancel().catch(() => {});
+    await this.readTask;
+    this.writer.releaseLock();
+    await this.port.close().catch(() => {});
+  }
+}
+
+async function readDevice(serial) {
+  const slots = new Map();
+  let encoder;
+  await serial.command('GET', line => {
+    const setting = /^ENCODER ([24]) (NORMAL|REVERSE)$/.exec(line);
+    if (setting) encoder = {edges:Number(setting[1]), direction:setting[2] === 'NORMAL' ? 1 : -1};
+    const mapping = /^SET (\S+) (.+)$/.exec(line);
+    if (mapping && ids.includes(mapping[1])) slots.set(mapping[1], mapping[2]);
+    return !!encoder && slots.size === ids.length;
+  });
+  const mode = await serial.command('MODE', line => /^MODE (AUTO|USB|BLE)$/.test(line));
+  return {...encoder, mode:modes.indexOf(mode.slice(5)), slots:ids.map(id => ({id, script:slots.get(id)}))};
+}
+
+function syncControls() {
+  $('connect').disabled = working;
+  $('connect').textContent = connection ? '断开 USB' : '连接键盘';
+  $('reload').disabled = working || !connection;
+  $('save').disabled = working || !config || !unsaved;
+  $('settings').inert = working || !config;
+  render();
+}
+
+async function disconnected(serial, showMessage = true) {
+  if (serial !== connection) return;
+  connection = null;
+  config = null;
+  $('connection').textContent = 'USB 未连接';
+  if (showMessage) message('USB 已断开。若有未保存的修改，重新连接前可查看当前草稿。', true);
+  syncControls();
+  await serial.close();
+}
+
+function accept(data) {
+  config = data;
+  draft = Object.fromEntries(data.slots.map(slot => [slot.id, slot.script]));
+  for (const key of ['mode','edges','direction']) $(key).value = data[key];
+  unsaved = false;
+  $('connection').textContent = 'USB 已连接';
+}
+
+async function run(operation) {
+  if (working) return;
+  working = true;
+  syncControls();
+  try {
+    await operation();
+  } catch (error) {
+    message(error.message, true);
+  } finally {
+    working = false;
+    syncControls();
+  }
+}
+
+async function connectKeyboard() {
+  if (!navigator.serial) throw Error('请用桌面版 Chrome 打开此页面。');
+  let port;
+  try { port = await navigator.serial.requestPort(); }
+  catch (error) { if (error.name === 'NotFoundError') return; throw error; }
+  try {
+    await port.open({baudRate:115200});
+  } catch {
+    throw Error('无法打开串口。请关闭 Arduino 串口监视器，再确认所选端口。');
+  }
+  try {
+    // TinyUSB CDC needs both signals. Set DTR first to avoid the bootloader reset sequence.
+    await port.setSignals({dataTerminalReady:true, requestToSend:false});
+    await port.setSignals({dataTerminalReady:true, requestToSend:true});
+    await new Promise(resolve => setTimeout(resolve, 300));
+    connection = new KeyboardSerial(port);
+    const serial = connection;
+    const data = await readDevice(serial);
+    if (serial !== connection) throw Error('USB 串口已断开');
+    accept(data);
+    message('已读取键盘配置。');
+  } catch (error) {
+    if (connection?.port === port) await disconnected(connection, false);
+    else await port.close().catch(() => {});
+    throw error;
+  }
+}
+
+async function saveDevice() {
+  const serial = connection;
+  const previous = config;
+  const commands = [];
+  const acknowledge = (line) => line === 'OK RAM; SAVE to persist' || line === 'OK mode changed in RAM; SAVE to persist';
+  for (const {id, script} of previous.slots) {
+    if (draft[id] === script) continue;
+    const steps = parse(draft[id]);
+    validate(steps);
+    commands.push(['SET ' + id + ' ' + serialize(steps), 'SET ' + id + ' ' + script]);
+  }
+  const encoder = encoderChoices[$('edges').value + ':' + $('direction').value];
+  const oldEncoder = encoderChoices[previous.edges + ':' + previous.direction];
+  if (encoder !== oldEncoder) commands.push(['ENCODER ' + encoder, 'ENCODER ' + oldEncoder]);
+  const mode = modes[Number($('mode').value)];
+  if (mode !== modes[previous.mode]) commands.push(['MODE ' + mode, 'MODE ' + modes[previous.mode]]);
+  const applied = [];
+  try {
+    if (commands.length) await serial.command('STOP', line => line === 'OK stop requested');
+    for (const [command, undo] of commands) {
+      await serial.command(command, acknowledge);
+      applied.push(undo);
+    }
+    await serial.command('SAVE', line => line === 'OK saved');
+  } catch (error) {
+    if (connection !== serial) throw Error('保存未确认。请重新连接并读取配置。');
+    try {
+      for (const undo of applied.reverse()) await serial.command(undo, acknowledge);
+    } catch {
+      config = null;
+      throw Error('保存失败，键盘内存状态可能已变化。请重新读取后再编辑。');
+    }
+    throw Error('保存失败：' + error.message);
+  }
+  try {
+    accept(await readDevice(serial));
+  } catch {
+    config = null;
+    throw Error('键盘已确认保存，但回读失败。请重新读取核对。');
+  }
+  message('已保存到键盘，断电后仍保留。');
+}
+
+$('connect').onclick = () => run(async () => {
+  if (!connection) return connectKeyboard();
+  if (unsaved && !confirm('断开后重新连接会重新读取键盘配置。继续断开？')) return;
+  const serial = connection;
+  await disconnected(serial, false);
+  message('USB 已断开。');
+});
+$('reload').onclick = () => run(async () => {
+  if (unsaved && !confirm('放弃页面草稿并重新读取键盘？')) return;
+  accept(await readDevice(connection));
+  message('已重新读取配置。');
+});
+$('save').onclick = () => run(saveDevice);
+for (const key of ['edges','direction','mode']) $(key).onchange = mark;
+window.addEventListener('beforeunload', event => {
+  if (unsaved) { event.preventDefault(); event.returnValue = ''; }
+});
+syncControls();
+
+</script></body></html>
